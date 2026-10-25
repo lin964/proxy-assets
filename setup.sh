@@ -109,6 +109,9 @@ SCRIPT_START=$(date +%s)
 sudo hostnamectl set-hostname server
 echo 'PS1='\''${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '\' | sudo tee -a ~/.bashrc > /dev/null
 
+sudo rm -f /etc/resolv.conf
+printf 'nameserver 1.1.1.1\nnameserver 8.8.8.8\n' | sudo tee /etc/resolv.conf
+
 sudo apt update
 sudo apt upgrade -y
 sudo apt install -y curl nano ufw wget vim systemd-resolved dnsutils cpufrequtils unzip ipset ca-certificates python3 python3-pip python3-venv
@@ -205,10 +208,9 @@ echo -e "${CYAN}                   部署完成，总耗时: ${MIN}m ${SEC}s    
 echo -e "${CYAN}══════════════════════════════════════════════════════════════════════════${NC}"
 echo
 echo -e "${CYAN}    Server Monitor:  ${GREEN}https://${serverip}:1000/${NC}"
-echo -e "${CYAN}    Server Assets :  ${GREEN}https://${serverip}:1000/assets${NC}"
 echo
 echo -e "${CYAN}══════════════════════════════════════════════════════════════════════════${NC}"
 echo -e "${YELLOW}    首次访问请手动信任自签名证书${NC}"
-echo -e "${YELLOW}    确保防火墙已开放 10/443/1000 端口${NC}"
+echo -e "${YELLOW}    确保防火墙已开放 10/400/1000 端口${NC}"
 echo -e "${CYAN}══════════════════════════════════════════════════════════════════════════${NC}"
 echo
