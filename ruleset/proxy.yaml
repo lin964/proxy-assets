@@ -52,6 +52,9 @@ payload:
   - '+.gitlab.com'
   - '+.stackoverflow.com'
   - '+.docker.com'
+  - '+.python.org'
+  - '+.pytorch.org'
+  - '+.huggingface.co'
   
   # --- 微软与 CDN ---
   - '+.bing.com'
